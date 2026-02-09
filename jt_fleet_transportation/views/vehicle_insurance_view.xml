@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_fleet_vehicle_insurance_list" model="ir.ui.view">
+        <field name="name">fleet.vehicle.insurance.list</field>
+        <field name="model">fleet.vehicle.insurance</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="insurance_name"/>
+                <field name="insurance_company"/>
+                <field name="policy_number"/>
+                <field name="start_date_formatted"/>
+                <field name="start_date_formatted"/>
+                <field name="insurance_status"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_fleet_vehicle_insurance_form" model="ir.ui.view">
+        <field name="name">fleet.vehicle.insurance.form</field>
+        <field name="model">fleet.vehicle.insurance</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="insurance_name" required="1"/>
+                            <field name="insurance_company" required="1"/>
+                            <field name="policy_number"/>
+                        </group>
+                        <group>
+                            <field name="start_date" required="1"/>
+                            <field name="end_date" required="1"/>
+                            <field name="insurance_status" readonly="1"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

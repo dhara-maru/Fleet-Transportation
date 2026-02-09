@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record id="seq_fleet_vehicle" model="ir.sequence">
+        <field name="name">Fleet Vehicle</field>
+        <field name="code">fleet.vehicle.seq</field>
+        <field name="padding">4</field>
+        <field name="number_next">1</field>
+        <field name="number_increment">1</field>
+    </record>
+
+    <record id="seq_fleet_lr_entry" model="ir.sequence">
+        <field name="name">LR Entries</field>
+        <field name="code">fleet.lr.entry.seq</field>
+        <field name="padding">4</field>
+        <field name="number_next">1</field>
+        <field name="number_increment">1</field>
+    </record>
+
+</odoo>

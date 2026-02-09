@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_fleet_vehicle_form" model="ir.ui.view">
+        <field name="name">fleet.vehicle.form</field>
+        <field name="model">fleet.vehicle</field>
+        <field name="arch" type="xml">
+            <form string="Fleet Vehicle">
+                <sheet>
+                <div class="oe_button_box" name="button_box">
+                    <button name="action_view_insurances" type="object" class="oe_stat_button" icon="fa-file-text">
+                        <field name="insurance_count" widget="statinfo" string="Insurances"/>
+                    </button>
+                </div>
+                    <div class="oe_title">
+                    <h1>
+                        <field name="fleet_sequence" readonly="1"/>
+                    </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="vehicle_number" required="1"/>
+                            <field name="ownership"/>
+                            <field name="make"/>
+                            <field name="model"/>
+                        </group>
+                        <group>
+                            <field name="make_year"/>
+                            <field name="insurance_status" readonly="1"/>
+                            <field name="puc_number"/>
+                        </group>
+
+
+                    </group>
+
+                    <notebook>
+                    <page string="Insurances" name="insurance">
+                        <field name="insurance_ids">
+                            <list>
+                                <field name="insurance_name"/>
+                                <field name="insurance_company"/>
+                                <field name="policy_number"/>
+                                <field name="start_date_formatted"/>
+                                <field name="start_date_formatted"/>
+                                <field name="insurance_status"/>
+                            </list>
+                        </field>
+                    </page>
+                </notebook>
+
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_fleet_vehicle_list" model="ir.ui.view">
+        <field name="name">fleet.vehicle.list</field>
+        <field name="model">fleet.vehicle</field>
+        <field name="arch" type="xml">
+            <list string="Fleet Vehicles">
+                <field name="fleet_sequence"/>
+                <field name="vehicle_number"/>
+                <field name="make"/>
+                <field name="model"/>
+                <field name="make_year"/>
+                <field name="insurance_status"/>
+                <field name="puc_number"/>
+            </list>
+        </field>
+    </record>
+
+  
+    <record id="action_fleet_vehicle" model="ir.actions.act_window">
+        <field name="name">Vehicles</field>
+        <field name="res_model">fleet.vehicle</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

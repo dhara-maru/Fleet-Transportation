@@ -1,0 +1,17 @@
+id,name,model_id/id,group_id/id,perm_read,perm_write,perm_create,perm_unlink
+access_fleet_vehicle,access_fleet_vehicle,model_fleet_vehicle,,1,1,1,1
+access_fleet_lr_entry,access_fleet_lr_entry,model_fleet_lr_entry,,1,1,1,1
+access_fleet_vehicle_insurance,access_fleet_vehicle_insurance,model_fleet_vehicle_insurance,,1,1,1,1
+
+access_lr_block_reason,access_lr_block_reason,model_lr_block_reason,,1,1,1,1
+access_fleet_lr_block_wizard,access_fleet_lr_block_wizard,model_fleet_lr_block_wizard,,1,1,1,1
+access_fleet_lr_transfer_wizard,access_fleet_lr_transfer_wizard,model_fleet_lr_transfer_wizard,,1,1,1,1
+
+access_fleet_lr_pump_line,access_fleet_lr_pump_line,model_fleet_lr_pump_line,,1,1,1,1
+access_fleet_lr_bank_adv_line,access_fleet_lr_bank_adv_line,model_fleet_lr_bank_adv_line,,1,1,1,1
+access_fleet_lr_party_adv_line,access_fleet_lr_party_adv_line,model_fleet_lr_party_adv_line,,1,1,1,1
+access_fleet_lr_party_ded_line,access_fleet_lr_party_ded_line,model_fleet_lr_party_ded_line,,1,1,1,1
+access_fleet_lr_party_other_line,access_fleet_lr_party_other_line,model_fleet_lr_party_other_line,,1,1,1,1
+access_fleet_lr_trans_ded_line,access_fleet_lr_trans_ded_line,model_fleet_lr_trans_ded_line,,1,1,1,1
+access_fleet_lr_trans_other_line,access_fleet_lr_trans_other_line,model_fleet_lr_trans_other_line,,1,1,1,1
+access_fleet_lr_trip_exp_line,access_fleet_lr_trip_exp_line,model_fleet_lr_trip_exp_line,,1,1,1,1

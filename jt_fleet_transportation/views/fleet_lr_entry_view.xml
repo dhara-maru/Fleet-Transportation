@@ -1,0 +1,345 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_fleet_lr_entry_form" model="ir.ui.view">
+    <field name="name">fleet.lr.entry.form</field>
+    <field name="model">fleet.lr.entry</field>
+    <field name="arch" type="xml">
+        <form string="LR Entry">
+            <header>
+                <button name="action_load" string="Load" type="object"
+                        class="btn-primary" invisible="state != 'draft'"/>
+                <button name="action_block" string="Block" type="object"
+                        class="btn-warning" invisible="state != 'on_the_way'"/>
+                <button name="action_deliver" string="Deliver" type="object"
+                        class="btn-success" invisible="state != 'on_the_way'"/>
+                <button name="action_send_again" type="object" string="Send Again"
+                        class="btn-primary" invisible="state != 'blocked'"/>
+                <button name="action_open_transfer_wizard" type="object" string="Transfer"
+                        class="btn-secondary" invisible="state != 'blocked'"/>
+
+
+                <field name="state" widget="statusbar"
+                        statusbar_visible="draft,on_the_way,blocked,delivered"
+                        invisible="state == 'transferred'"/>
+                <field name="state" widget="statusbar"
+                        statusbar_visible="draft,on_the_way,blocked,transferred,delivered"
+                    invisible="state != 'transferred'"/>
+
+            </header>
+
+            <sheet>
+                <widget name="web_ribbon"
+                        title="Delivered"
+                        bg_color="bg-success"
+                        invisible="state != 'delivered'"/>
+                <widget name="web_ribbon"
+                        title="Blocked"
+                        bg_color="bg-danger"
+                        invisible="state != 'blocked'"/>
+
+
+                <div class="oe_title">
+                    <h1>
+                        <field name="name" readonly="1"/>
+                    </h1>
+                </div>
+
+               <!-- ================= GENERAL DETAILS ================= -->
+                <group string="General Details">
+                            <group>
+                                <field name="vehicle_number" required="1"/>
+                                <field name="date"/>
+                                <field name="product_id"/>
+                                <field name="consignor_id" widget="res_partner_many2one" context="{'show_address': 1}" options="{'no_open': False}"/>
+                                <field name="consignee_id" widget="res_partner_many2one" context="{'show_address': 1}" options="{'no_open': False}"/>
+                                <field name="gst_by"/>
+                               <!-- Wt.Type/Pkgs -->
+                                <label for="wt_type" string="Wt.Type/Pkgs"/>
+                                <div>
+                                    <field name="wt_type" nolabel="1" class="oe_inline" style="width: 100px !important;"/>
+                                    <field name="packages" nolabel="1" class="oe_inline" placeholder="Packages" style="width: 100px !important;"/>
+                                </div>
+
+                                <!-- Bill Type/Ch.No -->
+                                <label for="bill_type" string="Bill Type/Ch.No"/>
+                                <div>
+                                    <field name="bill_type" nolabel="1" class="oe_inline" style="width: 100px !important;"/>
+                                    <field name="ch_no" nolabel="1" class="oe_inline" placeholder="Ch.No" style="width: 100px !important;"/>
+                                </div>
+                            </group>
+
+                            <group>
+                                <field name="loading_weight"/>
+                                <field name="changed_weight"/>
+                                <field name="unloading_weight"/>
+                                <field name="from_city_id" readonly="1"/>
+                                <field name="to_city_id" readonly="1"/>
+                                <field name="driver_id"/>
+                                <field name="bilty"/>
+                                <field name="bilty_owner_id"/>  
+                            </group>
+                </group>
+
+                <!-- ================= VEHICLE DETAILS ================= -->
+                <group string="Vehicle Details (Vehicle Owner Side)">
+                    <group>
+                    <field name="vehicle_owner_id"/>
+                    <field name="ownership" readonly="1"/>
+                    </group>
+                    <group>
+                    <field name="vehicle_rate"/>
+                    <field name="vehicle_cons"/>
+                    </group>
+                </group>
+
+
+                <!-- ================= BILLING DETAILS ================= -->
+                <group string="Billing Details">
+                    <group>
+                    <field name="billing_party_id" required="1"/>
+                    <field name="billing_rate"/>
+                    <field name="billing_cons"/>
+                    <field name="billing_value"/>
+                    </group>
+                    <group>
+                    <field name="tp_no"/>
+                    <field name="boe_no"/>
+                    <field name="ewyb_no"/>
+                    <field name="inv_no"/>
+                    </group>
+                </group>
+
+
+                <notebook>
+                    <page string="Pump Details">
+                    <field name="pump_line_ids">
+                    <list editable="bottom">
+                            <field name="pump_date"/>
+                            <field name="pump_slip_no"/>
+                            <field name="pump_name"/>
+                            <field name="pump_qty"/>
+                            <field name="pump_rate"/>
+                            <field name="pump_diesel_amt"/>
+                            <field name="pump_cash"/>
+                            <field name="pump_total"/>
+                    </list>
+                    </field>
+                    </page>
+
+                    <page string="Trans. Bank Advance">
+                        <field name="bank_adv_line_ids">
+                        <list editable="bottom">
+                            <field name="bank_adv_date"/>
+                            <field name="bank_adv_mode"/>
+                            <field name="bank_adv_remarks"/>
+                        </list>
+                    </field>
+                    </page>
+
+                    <page string="Trans. Deduction Cum Advance">
+                        <field name="trans_ded_line_ids">
+                        <list editable="bottom">
+                            <field name="trans_ded_credit_account"/>
+                            <field name="trans_ded_remarks"/>
+                            <field name="trans_ded_amount"/>
+                        </list>
+                    </field>
+                    </page>
+
+                    <page string="Trans. Other Charges">
+                        <field name="trans_other_line_ids">
+                        <list editable="bottom">
+                            <field name="trans_other_credit_account"/>
+                            <field name="trans_other_remarks"/>
+                            <field name="trans_other_amount"/>
+                        </list>
+                    </field>
+                    </page>
+
+                    <page string="Party Advance">
+                        <field name="party_adv_line_ids">
+                        <list editable="bottom">
+                                <field name="party_adv_date"/>
+                                <field name="cash_bank_trans"/>
+                                <field name="party_adv_remarks"/>
+                                <field name="party_adv_amount"/>
+                            </list>
+                    </field>
+                    </page>
+
+                    <page string="Party Deduction">
+                        <field name="party_ded_line_ids">
+                        <list editable="bottom">
+                            <field name="party_ded_account"/>
+                            <field name="party_ded_remarks"/>
+                            <field name="party_ded_amount"/>
+                        </list>
+                    </field>
+                    </page>
+
+                    <page string="Party Other Charges">
+                        <field name="party_other_line_ids">
+                        <list editable="bottom">
+                            <field name="party_other_desc"/>
+                            <field name="party_other_remarks"/>
+                            <field name="party_other_amount"/>
+                        </list>
+                    </field>
+                    </page>
+
+                    <page string="Trip Other Expense">
+                        <field name="trip_exp_line_ids">
+                        <list editable="bottom">
+                            <field name="trip_exp_date"/>
+                            <field name="trip_exp_credit_account"/>
+                            <field name="trip_exp_debit_account"/>
+                            <field name="trip_exp_remarks"/>
+                            <field name="trip_exp_amount"/>
+                        </list>
+                    </field>
+                    </page>
+                </notebook>
+            </sheet>
+            <chatter/>
+        </form>
+    </field>
+</record>
+
+
+    <record id="view_fleet_lr_entry_list" model="ir.ui.view">
+        <field name="name">fleet.lr.entry.list</field>
+        <field name="model">fleet.lr.entry</field>
+        <field name="arch" type="xml">
+            <list string="LR Entries" decoration-danger="state == 'blocked'">
+                <field name="name"/>
+                <field name="vehicle_number"/>
+                <field name="date_formatted"/>
+                <field name="ch_no"/>
+                <field name="from_city_id"/>
+                <field name="to_city_id"/>
+                <field name="product_id"/>
+                <field name="state" widget="badge"  decoration-success="state == 'delivered'"
+                                                    decoration-info="state == 'on_the_way'"
+                                                    decoration-danger="state == 'blocked'"/> 
+                <field name="loading_weight" optional="hide"/>
+                <field name="changed_weight" optional="hide"/>
+                <field name="unloading_weight" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_fleet_lr_entry_kanban" model="ir.ui.view">
+        <field name="name">fleet.lr.entry.kanban</field>
+        <field name="model">fleet.lr.entry</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state">
+                <field name="fleet_id"/>
+                <field name="driver_id"/>
+                <field name="consignor_id"/>
+                <field name="consignee_id"/>
+                <field name="from_city_id"/>
+                <field name="to_city_id"/>
+                <field name="state"/>
+                <templates>
+                <t t-name="card">
+                    <div class="oe_kanban_card p-3">
+                        <span class="text-muted">Vehicle Number: </span><br/>
+                        <div class="fw-bold fs-3 mb-2 text-primary">
+                            <field name="vehicle_number"/>
+                        </div>
+                        <div class="mb-1">
+                            <span class="text-muted">From: </span>
+                            <strong><field name="from_city_id"/></strong>
+                            →
+                            <span class="text-muted"> To: </span>
+                            <strong><field name="to_city_id"/></strong>
+                        </div>
+                        <div class="mb-2">
+                            <span class="text-muted">Driver: </span>
+                            <field name="driver_id"/>
+                        </div>
+                        <div class="mt-2">
+                            <field name="state"
+                                widget="badge"
+                                decoration-success="state == 'delivered'"
+                                decoration-info="state == 'on_the_way'"
+                                decoration-danger="state == 'blocked'"/>
+                        </div>
+                    </div>
+                </t>
+            </templates>
+            </kanban>
+        </field>
+    </record>
+
+
+
+
+    <record id="view_fleet_lr_entry_search" model="ir.ui.view">
+    <field name="name">fleet.lr.entry.search</field>
+    <field name="model">fleet.lr.entry</field>
+    <field name="arch" type="xml">
+        <search>
+            <field name="name"/>
+            <field name="vehicle_number"/>
+            <field name="driver_id"/>
+            <field name="from_city_id"/>
+            <field name="to_city_id"/>
+            <field name="billing_party_id"/>
+            <field name="bill_type"/>
+            <field name="bilty"/>
+            <field name="ch_no"/>
+            <field name="consignor_id"/>
+            <field name="consignee_id"/>
+            <field name="date"/>
+
+            <separator/>
+
+            <filter name="draft" string="New" domain="[('state','=','draft')]"/>
+            <filter name="on_the_way" string="On The Way" domain="[('state','=','on_the_way')]"/>
+            <filter name="blocked" string="Blocked" domain="[('state','=','blocked')]"/>
+            <filter name="delivered" string="Delivered" domain="[('state','=','delivered')]"/>
+
+            <separator/>
+
+            <filter name="billed_to" string="Billed To" domain="[('bill_type','=','billed_to')]"/>
+            <filter name="billed_from" string="Billed From" domain="[('bill_type','=','billed_from')]"/>
+
+            <separator/>
+
+            <filter name="bilty_own" string="Bilty: Own" domain="[('bilty','=','bilty_own')]"/>
+            <filter name="bilty_group" string="Bilty: Group" domain="[('bilty','=','bilty_group')]"/>
+
+            <separator/>
+
+            <filter name="filter_date" string="Date" date="date"/>
+
+            <!-- Group By -->
+            <group name="groupby">
+                <filter name="group_by_state" string="Status" context="{'group_by':'state'}"/>
+                <filter name="group_by_vehicle" string="Vehicle" context="{'group_by':'vehicle_number'}"/>
+                <filter name="group_by_driver" string="Driver" context="{'group_by':'driver_id'}"/>
+                <filter name="group_by_billing_party" string="Billing Party" context="{'group_by':'billing_party_id'}"/>
+                <filter name="group_by_consignor" string="Consignor" context="{'group_by':'consignor_id'}"/>
+                <filter name="group_by_consignee" string="Consignee" context="{'group_by':'consignee_id'}"/>
+                
+            </group>
+
+            </search>
+        </field>
+    </record>
+
+
+
+
+    <record id="action_fleet_lr_entry" model="ir.actions.act_window">
+        <field name="name">LR Entries</field>
+        <field name="res_model">fleet.lr.entry</field>
+        <field name="view_mode">list,form,kanban</field>
+        <field name="search_view_id" ref="view_fleet_lr_entry_search"/>
+        <field name="context">{'search_default_on_the_way': 1}</field>
+    </record>
+
+
+</odoo>

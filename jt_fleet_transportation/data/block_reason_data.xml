@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        
+        <record id="block_reason_vehicle_breakdown" model="lr.block.reason">
+            <field name="reason">Vehicle Breakdown</field>
+        </record>
+
+        <record id="block_reason_document_issue" model="lr.block.reason">
+            <field name="reason">Document/Paper Issue</field>
+        </record>
+
+        <record id="block_reason_route_unavailable" model="lr.block.reason">
+            <field name="reason">Route/Road Unavailable</field>
+        </record>
+
+    </data>
+</odoo>
