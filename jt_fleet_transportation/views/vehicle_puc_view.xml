@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_fleet_vehicle_puc_list" model="ir.ui.view">
+        <field name="name">fleet.vehicle.puc.list</field>
+        <field name="model">fleet.vehicle.puc</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="puc_number"/>
+                <field name="issuing_center"/>
+                <field name="start_date"/>
+                <field name="end_date"/>
+                <field name="puc_status" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_fleet_vehicle_puc_form" model="ir.ui.view">
+        <field name="name">fleet.vehicle.puc.form</field>
+        <field name="model">fleet.vehicle.puc</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="puc_number" required="1"/>
+                            <field name="issuing_center"/>
+                        </group>
+                        <group>
+                            <field name="start_date" required="1"/>
+                            <field name="end_date" required="1"/>
+                            <field name="puc_status" readonly="1"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+</odoo>

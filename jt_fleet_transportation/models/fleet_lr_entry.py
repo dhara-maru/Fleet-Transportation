@@ -181,6 +181,9 @@ class FleetLrEntry(models.Model):
     def action_deliver(self):
         for rec in self:
             rec.state = 'delivered'
+            
+            if rec.vehicle_number:
+                rec.vehicle_number._compute_vehicle_status()
         return {
         'effect': {
             'fadeout': 'slow',

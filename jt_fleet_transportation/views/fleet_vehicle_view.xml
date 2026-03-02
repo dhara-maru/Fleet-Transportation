@@ -10,6 +10,14 @@
                     <button name="action_view_insurances" type="object" class="oe_stat_button" icon="fa-file-text">
                         <field name="insurance_count" widget="statinfo" string="Insurances"/>
                     </button>
+
+                    <button name="action_view_puc" type="object" class="oe_stat_button" icon="fa-certificate">
+                        <field name="puc_count" widget="statinfo" string="PUC"/>
+                    </button>
+
+                    <button name="action_view_permit" type="object" class="oe_stat_button" icon="fa-id-card">
+                        <field name="permit_count" widget="statinfo" string="Permits"/>
+                    </button>
                 </div>
                     <div class="oe_title">
                     <h1>
@@ -20,13 +28,14 @@
                         <group>
                             <field name="vehicle_number" required="1"/>
                             <field name="ownership"/>
-                            <field name="make"/>
                             <field name="model"/>
+                            <field name="make"/>
                         </group>
                         <group>
                             <field name="make_year"/>
                             <field name="insurance_status" readonly="1"/>
-                            <field name="puc_number"/>
+                            <field name="puc_status" readonly="1"/>
+                            <field name="permit_status" readonly="1"/>
                         </group>
 
 
@@ -36,15 +45,41 @@
                     <page string="Insurances" name="insurance">
                         <field name="insurance_ids">
                             <list>
-                                <field name="insurance_name"/>
+                                <field name="insurance_name" required="1"/>
                                 <field name="insurance_company"/>
                                 <field name="policy_number"/>
-                                <field name="start_date_formatted"/>
-                                <field name="start_date_formatted"/>
-                                <field name="insurance_status"/>
+                                <field name="start_date" required="1"/>
+                                <field name="end_date" required="1"/>
+                                <field name="insurance_status" widget="badge"/>
                             </list>
                         </field>
                     </page>
+
+                    <page string="PUC" name="puc">
+                        <field name="puc_ids">
+                            <list>
+                                <field name="puc_number" required="1"/>
+                                <field name="issuing_center"/>
+                                <field name="start_date" required="1"/>
+                                <field name="end_date" required="1"/>
+                                <field name="puc_status" widget="badge"/>
+                            </list>
+                        </field>
+                    </page>
+
+                    <page string="Permits" name="permit">
+                        <field name="permit_ids">
+                            <list>
+                                <field name="permit_type" required="1" />
+                                <field name="permit_number" required="1"/>
+                                <field name="issuing_authority"/>
+                                <field name="start_date" required="1"/>
+                                <field name="end_date" required="1"/>
+                                <field name="permit_status" widget="badge"/>
+                            </list>
+                        </field>
+                    </page>
+
                 </notebook>
 
 
@@ -64,15 +99,45 @@
                 <field name="model"/>
                 <field name="make_year"/>
                 <field name="insurance_status"/>
-                <field name="puc_number"/>
             </list>
         </field>
     </record>
 
+    <record id="view_fleet_vehicle_search" model="ir.ui.view">
+    <field name="name">fleet.vehicle.search</field>
+    <field name="model">fleet.vehicle</field>
+    <field name="arch" type="xml">
+        <search string="Search Vehicles">
+            <field name="vehicle_number" string="Vehicle No."/>
+            <field name="make" string="Manufacturer"/>
+            <field name="model" string="Model"/>
+            <field name="fleet_sequence" string="Sequence"/>
+
+            <separator/>
+            <filter string="Idle Vehicles" name="idle" domain="[('is_idle', '=', True)]"/>
+            <filter string="Active (On Trip)" name="active_trip" domain="[('is_idle', '=', False)]"/>
+            
+            <separator/>
+            <filter string="Own Vehicles" name="own_vehicles" domain="[('ownership', '=', 'own')]"/>
+            <filter string="Group Vehicles" name="group_vehicles" domain="[('ownership', '=', 'group')]"/>
+
+            <separator/>
+            <filter string="Insurance Expired" name="ins_expired" domain="[('insurance_status', '=', 'expired')]"/>
+            <filter string="PUC Expired" name="puc_expired" domain="[('puc_status', '=', 'expired')]"/>
+
+            <group>
+                <filter string="Ownership" name="groupby_ownership" context="{'group_by': 'ownership'}"/>
+                <filter string="Make" name="groupby_make" context="{'group_by': 'make'}"/>
+                <filter string="Insurance Status" name="groupby_ins" context="{'group_by': 'insurance_status'}"/>
+            </group>
+        </search>
+        </field>
+    </record>
   
     <record id="action_fleet_vehicle" model="ir.actions.act_window">
         <field name="name">Vehicles</field>
         <field name="res_model">fleet.vehicle</field>
         <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_fleet_vehicle_search"/>
     </record>
 </odoo>

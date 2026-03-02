@@ -8,8 +8,8 @@
                 <field name="insurance_name"/>
                 <field name="insurance_company"/>
                 <field name="policy_number"/>
-                <field name="start_date_formatted"/>
-                <field name="start_date_formatted"/>
+                <field name="start_date"/>
+                <field name="end_date"/>
                 <field name="insurance_status"/>
             </list>
         </field>
@@ -24,7 +24,7 @@
                     <group>
                         <group>
                             <field name="insurance_name" required="1"/>
-                            <field name="insurance_company" required="1"/>
+                            <field name="insurance_company"/>
                             <field name="policy_number"/>
                         </group>
                         <group>

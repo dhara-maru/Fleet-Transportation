@@ -42,6 +42,8 @@
         'views/vehicle_insurance_view.xml',
         'views/contacts_drivers_view.xml',
         'views/lr_block_reason_view.xml',
+        'views/vehicle_puc_view.xml',
+        'views/vehicle_permit_view.xml',
         'views/menu.xml',
 
         'wizards/lr_block_wizard_view.xml',

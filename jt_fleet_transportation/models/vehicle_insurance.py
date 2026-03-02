@@ -28,6 +28,7 @@ class FleetVehicleInsurance(models.Model):
     _name = 'fleet.vehicle.insurance'
     _description = 'Vehicle Insurance'
     _rec_name = 'insurance_name'
+    _order = 'end_date desc'
 
     vehicle_id = fields.Many2one('fleet.vehicle', string="Vehicle")
     insurance_name = fields.Char(string="Insurance Name")
@@ -40,16 +41,7 @@ class FleetVehicleInsurance(models.Model):
         ('about_to_expire', 'About to Expire'),
         ('expired', 'Expired'),
     ], string="Insurance Status", compute='_compute_insurance_status', store=True)
-    
-    start_date_formatted = fields.Char(string="Start Date", compute='_compute_dates_formatted')
-    end_date_formatted = fields.Char(string="End Date", compute='_compute_dates_formatted')
-
-    @api.depends('start_date', 'end_date')
-    def _compute_dates_formatted(self):
-        for rec in self:
-            rec.start_date_formatted = rec.start_date.strftime('%d/%m/%Y') if rec.start_date else ''
-            rec.end_date_formatted = rec.end_date.strftime('%d/%m/%Y') if rec.end_date else ''
-
+   
     @api.depends('end_date')
     def _compute_insurance_status(self):
         today = fields.Date.today()

@@ -2,6 +2,8 @@ id,name,model_id/id,group_id/id,perm_read,perm_write,perm_create,perm_unlink
 access_fleet_vehicle,access_fleet_vehicle,model_fleet_vehicle,,1,1,1,1
 access_fleet_lr_entry,access_fleet_lr_entry,model_fleet_lr_entry,,1,1,1,1
 access_fleet_vehicle_insurance,access_fleet_vehicle_insurance,model_fleet_vehicle_insurance,,1,1,1,1
+access_fleet_vehicle_puc,access_fleet_vehicle_puc,model_fleet_vehicle_puc,,1,1,1,1
+access_fleet_vehicle_permit,access_fleet_vehicle_permit,model_fleet_vehicle_permit,,1,1,1,1
 
 access_lr_block_reason,access_lr_block_reason,model_lr_block_reason,,1,1,1,1
 access_fleet_lr_block_wizard,access_fleet_lr_block_wizard,model_fleet_lr_block_wizard,,1,1,1,1

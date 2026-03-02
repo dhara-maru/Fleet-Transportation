@@ -25,6 +25,8 @@ from . import fleet_vehicle
 from . import fleet_lr_entry
 from . import res_partner_inh
 from . import vehicle_insurance
+from . import vehicle_puc
+from . import vehicle_permit
 from . import lr_block_reason
 
 from . import lr_bank_adv_line
