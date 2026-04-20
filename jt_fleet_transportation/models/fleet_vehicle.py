@@ -75,6 +75,10 @@ class FleetVehicle(models.Model):
     idle_days = fields.Integer(string="Days Idle", compute="_compute_vehicle_status")
     last_trip_date = fields.Date(string="Last Trip Date", compute="_compute_vehicle_status", store=True)
 
+<<<<<<< HEAD
+=======
+
+>>>>>>> [ADD] All the modules related to this project
     @api.depends('vehicle_number')
     def _compute_vehicle_status(self):
         for record in self:

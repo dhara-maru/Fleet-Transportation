@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    
+    <record id="email_template_lr_delivery" model="mail.template">
+        <field name="name">LR Entry: Delivery Confirmation</field>
+        <field name="model_id" ref="model_fleet_lr_entry"/>
+        <field name="subject">Delivery Confirmation - LR No: {{ object.name }}</field>
+        <field name="email_from">{{ (user.email_formatted or user.company_id.email) }}</field>
+        <field name="email_to">{{ object.consignee_id.email }}</field>
+
+        <field name="body_html" type="html">
+           <div style="font-family: Arial, sans-serif; font-size: 14px; color: #333; max-width: 650px; margin: auto; border: 1px solid #ddd; border-radius: 8px; overflow: hidden;">
+
+                <div style="background-color: #1a6496; padding: 20px 30px;">
+                    <h2 style="color: #fff; margin: 0;">🚚 Delivery Confirmation</h2>
+                    <p style="color: #cce5ff; margin: 5px 0 0 0;">Your consignment has been successfully delivered.</p>
+                </div>
+
+                <div style="padding: 25px 30px;">
+                    <p>Dear <strong><t t-esc="object.consignee_id.name"/></strong>,</p>
+                    <p>
+                        We are pleased to inform you that the consignment under <strong>LR No: <t t-esc="object.name"/></strong>
+                        has been delivered successfully.
+                    </p>
+
+                    <table style="width: 100%; border-collapse: collapse; margin: 20px 0;">
+                        <thead>
+                            <tr style="background-color: #f0f4f8;">
+                                <th colspan="2" style="padding: 10px; text-align: left; border: 1px solid #ddd; color: #1a6496;">
+                                    📋 LR Details
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="padding: 8px 12px; border: 1px solid #ddd; width: 40%; background-color: #fafafa;"><strong>LR Number</strong></td>
+                                <td style="padding: 8px 12px; border: 1px solid #ddd;"><t t-esc="object.name"/></td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 8px 12px; border: 1px solid #ddd; background-color: #fafafa;"><strong>Date</strong></td>
+                                <td style="padding: 8px 12px; border: 1px solid #ddd;"><t t-esc="object.date_formatted or ''"/></td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 8px 12px; border: 1px solid #ddd; background-color: #fafafa;"><strong>Consignor</strong></td>
+                                <td style="padding: 8px 12px; border: 1px solid #ddd;"><t t-esc="object.consignor_id.name or 'N/A'"/></td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 8px 12px; border: 1px solid #ddd; background-color: #fafafa;"><strong>Consignee</strong></td>
+                                <td style="padding: 8px 12px; border: 1px solid #ddd;"><t t-esc="object.consignee_id.name or 'N/A'"/></td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 8px 12px; border: 1px solid #ddd; background-color: #fafafa;"><strong>From</strong></td>
+                                <td style="padding: 8px 12px; border: 1px solid #ddd;"><t t-esc="object.from_city_id or 'N/A'"/></td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 8px 12px; border: 1px solid #ddd; background-color: #fafafa;"><strong>To</strong></td>
+                                <td style="padding: 8px 12px; border: 1px solid #ddd;"><t t-esc="object.to_city_id or 'N/A'"/></td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 8px 12px; border: 1px solid #ddd; background-color: #fafafa;"><strong>Driver</strong></td>
+                                <td style="padding: 8px 12px; border: 1px solid #ddd;"><t t-esc="object.driver_id.name or 'N/A'"/></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <p>If you have any queries regarding this delivery, please feel free to contact us.</p>
+                    <p>Thank you for choosing our transportation services!</p>
+
+                    <p style="margin-top: 20px;">
+                        Warm Regards,<br/>
+                        <strong><t t-esc="user.name or ''"/></strong><br/>
+                        <t t-esc="user.company_id.name or ''"/><br/>
+                        <t t-esc="user.company_id.phone or ''"/><br/>
+                        <t t-esc="user.company_id.email or ''"/>
+                    </p>
+                </div>
+
+                <div style="background-color: #f0f4f8; padding: 12px 30px; text-align: center; font-size: 12px; color: #888;">
+                    This is a system-generated email. Please do not reply directly to this message.
+                </div>
+
+            </div>
+            
+        </field>
+    </record>
+
+</odoo>

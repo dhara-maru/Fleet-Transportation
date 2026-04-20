@@ -122,6 +122,14 @@ class FleetLrEntry(models.Model):
     total_cost = fields.Float(compute='_compute_lr_financials', string="Total Cost", store=True)
     total_profit = fields.Float(compute='_compute_lr_financials', string="Total Profit", store=True)
 
+
+    sale_order_id = fields.Many2one(
+    'sale.order', 
+    string="Sale Order", 
+    readonly=True,
+    ondelete='set null'
+    )
+
     @api.depends('billing_rate', 'loading_weight', 'billing_value', 
                  'pump_line_ids.pump_total', 'trip_exp_line_ids.trip_exp_amount', 'vehicle_rate')
     def _compute_lr_financials(self):
@@ -179,18 +187,30 @@ class FleetLrEntry(models.Model):
         }
 
     def action_deliver(self):
+        template_id = self.env.ref('jt_fleet_transportation.email_template_lr_delivery', raise_if_not_found=False)
+        
         for rec in self:
             rec.state = 'delivered'
             
             if rec.vehicle_number:
                 rec.vehicle_number._compute_vehicle_status()
+<<<<<<< HEAD
+=======
+            
+            if template_id and rec.consignee_id and rec.consignee_id.email:
+                template_id.send_mail(rec.id, force_send=True)
+                rec.message_post(body="Delivery confirmation email sent to Consignee: %s" % rec.consignee_id.name)
+            elif not rec.consignee_id.email:
+                rec.message_post(body="Could not send delivery email: Consignee does not have an email address.")
+
+>>>>>>> [ADD] All the modules related to this project
         return {
-        'effect': {
-            'fadeout': 'slow',
-            'message': 'Vehicle successfully Delivered! 🚚',
-            'type': 'rainbow_man',
+            'effect': {
+                'fadeout': 'slow',
+                'message': 'Vehicle successfully Delivered! 🚚',
+                'type': 'rainbow_man',
+            }
         }
-    }
 
     def action_send_again(self):
         for rec in self:

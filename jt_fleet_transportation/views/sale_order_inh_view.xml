@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_sale_order_form_fleet_inh" model="ir.ui.view">
+        <field name="name">sale.order.form.fleet.inherit</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_lr_entries"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-truck"
+                        invisible="[('lr_count', '=', 0)]">
+                    <field name="lr_count" widget="statinfo" string="LR Entries"/>
+                </button>
+            </xpath>
+
+            <xpath expr="//notebook" position="inside">
+                <page string="Fleet Details" name="fleet_details">
+                    <group>
+                        <group string="Consignor">
+                            <field name="consignor_id"/>
+                            <field name="from_city"/>
+                        </group>
+                        <group string="Consignee">
+                            <field name="consignee_id"/>
+                            <field name="to_city"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Vehicle &amp; Driver">
+                            <field name="vehicle_number"/>
+                            <field name="driver_id"/>
+                        </group>
+                        <group string="Load">
+                            <field name="loading_weight"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+
+        </field>
+    </record>
+</odoo>

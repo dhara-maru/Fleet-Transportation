@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <!-- root menuitems  -->
-    <menuitem id="menu_fleet_root" name="Fleet"/>
+    <menuitem id="menu_fleet_root" name="Fleet" web_icon="jt_fleet_transportation,static/description/icon.png"/>
     <menuitem id="menu_fleet_lr_entry" name="LR Entries" parent="menu_fleet_root" action="action_fleet_lr_entry" sequence="2"/>
     <menuitem id="menu_fleet_vehicle" name="Vehicles" parent="menu_fleet_root" action="action_fleet_vehicle" sequence="3"/>
     <menuitem id="menu_fleet_contacts_root" name="Contacts" parent="menu_fleet_root" sequence="4"/>

@@ -37,3 +37,5 @@ from . import lr_pump_line
 from . import lr_trans_ded_line
 from . import lr_trans_other_line
 from . import lr_trip_exp_line
+
+from . import sale_order_inh

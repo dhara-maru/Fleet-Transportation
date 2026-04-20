@@ -19,10 +19,12 @@
                         <field name="permit_count" widget="statinfo" string="Permits"/>
                     </button>
                 </div>
-                    <div class="oe_title">
+                 
+                <div class="oe_title">
                     <h1>
                         <field name="fleet_sequence" readonly="1"/>
                     </h1>
+<<<<<<< HEAD
                     </div>
                     <group>
                         <group>
@@ -38,8 +40,24 @@
                             <field name="permit_status" readonly="1"/>
                         </group>
 
+=======
+                </div>
+>>>>>>> [ADD] All the modules related to this project
 
+                <group>
+                    <group>
+                        <field name="vehicle_number" required="1"/>
+                        <field name="ownership"/>
+                        <field name="model"/>
+                        <field name="make"/>
                     </group>
+                    <group>
+                        <field name="make_year"/>
+                        <field name="insurance_status" readonly="1"/>
+                        <field name="puc_status" readonly="1"/>
+                        <field name="permit_status" readonly="1"/>
+                    </group>
+                </group>
 
                     <notebook>
                     <page string="Insurances" name="insurance">
@@ -63,6 +81,8 @@
                                 <field name="start_date" required="1"/>
                                 <field name="end_date" required="1"/>
                                 <field name="puc_status" widget="badge"/>
+<<<<<<< HEAD
+=======
                             </list>
                         </field>
                     </page>
@@ -76,10 +96,27 @@
                                 <field name="start_date" required="1"/>
                                 <field name="end_date" required="1"/>
                                 <field name="permit_status" widget="badge"/>
+>>>>>>> [ADD] All the modules related to this project
                             </list>
                         </field>
                     </page>
 
+<<<<<<< HEAD
+                    <page string="Permits" name="permit">
+                        <field name="permit_ids">
+                            <list>
+                                <field name="permit_type" required="1" />
+                                <field name="permit_number" required="1"/>
+                                <field name="issuing_authority"/>
+                                <field name="start_date" required="1"/>
+                                <field name="end_date" required="1"/>
+                                <field name="permit_status" widget="badge"/>
+                            </list>
+                        </field>
+                    </page>
+
+=======
+>>>>>>> [ADD] All the modules related to this project
                 </notebook>
 
 
@@ -98,7 +135,13 @@
                 <field name="make"/>
                 <field name="model"/>
                 <field name="make_year"/>
+<<<<<<< HEAD
                 <field name="insurance_status"/>
+=======
+                <field name="insurance_status" decoration-success="insurance_status == 'active'"
+                                                    decoration-info="insurance_status == 'about_to_expire'"
+                                                    decoration-danger="insurance_status == 'expired'"/>
+>>>>>>> [ADD] All the modules related to this project
             </list>
         </field>
     </record>

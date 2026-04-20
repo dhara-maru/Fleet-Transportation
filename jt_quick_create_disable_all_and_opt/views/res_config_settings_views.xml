@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_quick_create" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.quick.create</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base_setup.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@id='contacts_settings']" position="before">
+                <div class="app_settings_block" string="Quick Create Settings" data-string="Quick Create Settings" data-key="rel_create_group_ma">
+                    <h2>Quick Create Control</h2>
+                    <div class="row mt16 o_settings_container">
+                        <div class="col-12 col-lg-6 o_setting_box">
+                            <div class="o_setting_left_pane">
+                                <field name="avoid_quick_create"/>
+                            </div>
+                            <div class="o_setting_right_pane">
+                                <label for="avoid_quick_create"/>
+                                <div class="text-muted">Disable creation options for ALL Many2One, Many2Many fields.</div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-lg-6 o_setting_box" invisible="avoid_quick_create">
+                            <div class="o_setting_right_pane">
+                                <label for="avoid_quick_create_model_ids" string="Restricted Models"/>
+                                <div class="text-muted">Select models where quick create should be disabled.</div>
+                                <div class="content-group">
+                                    <div class="mt16">
+                                        <field name="avoid_quick_create_model_ids" widget="many2many_tags" placeholder="Select models..." options="{'no_create': True}"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

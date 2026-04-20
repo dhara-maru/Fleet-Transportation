@@ -28,13 +28,15 @@
     'maintainer': 'Jupical Technologies Pvt. Ltd.',
     'website': 'https://www.jupical.io',
     'license': 'LGPL-3',
-    'depends': ['base', 'contacts','product'],
+    'depends': ['base', 'contacts','product','sale','sale_management'],
     'data': [
         'security/ir.model.access.csv',
         
         'data/sequence.xml',
         'data/ir_cron.xml',
         'data/block_reason_data.xml',
+        'data/mail_template_data.xml',
+        
 
         'views/fleet_vehicle_view.xml',
         'views/res_partner_inh_view.xml',
@@ -44,7 +46,16 @@
         'views/lr_block_reason_view.xml',
         'views/vehicle_puc_view.xml',
         'views/vehicle_permit_view.xml',
+<<<<<<< HEAD
+=======
+        'views/sale_order_inh_view.xml',
+
+
+>>>>>>> [ADD] All the modules related to this project
         'views/menu.xml',
+
+        'reports/fleet_lr_report_views.xml',
+        'reports/fleet_lr_report_template.xml',
 
         'wizards/lr_block_wizard_view.xml',
         'wizards/lr_transfer_wizard_view.xml'

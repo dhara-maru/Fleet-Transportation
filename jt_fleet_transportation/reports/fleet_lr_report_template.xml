@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="paperformat_lr_report_clean" model="report.paperformat">
+        <field name="name">LR Report Clean Format</field>
+        <field name="default" eval="True"/>
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">5</field>
+        <field name="margin_bottom">10</field>
+        <field name="margin_left">7</field>
+        <field name="margin_right">7</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">0</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <record id="action_report_lr_entry" model="ir.actions.report">
+        <field name="name">Detailed LR Report</field>
+        <field name="model">fleet.lr.entry</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">jt_fleet_transportation.report_lr_entry_template</field>
+        <field name="report_file">jt_fleet_transportation.report_lr_entry_template</field>
+        <field name="print_report_name">'LR - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="model_fleet_lr_entry"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="paperformat_lr_report_clean"/>
+    </record>
+
+    <template id="report_lr_entry_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.basic_layout">
+                    
+                    <style>
+                        .page { 
+                            margin-top: 0px !important; 
+                            font-size: 16px !important; 
+                            font-family: 'Helvetica', sans-serif; 
+                            color: #111;
+                        }
+                        .lr-title { 
+                            font-size: 32px; 
+                            font-weight: bold; 
+                            color: #1a237e; 
+                            border-bottom: 4px solid #1a237e;
+                        }
+                        .section-title {
+                            font-size: 20px;
+                            font-weight: bold;
+                            color: #ffffff;
+                            background-color: #1a237e;
+                            padding: 8px 15px;
+                            margin-top: 15px;
+                            text-transform: uppercase;
+                        }
+                        .border-box { 
+                            border: 2px solid #1a237e; 
+                            padding: 15px; 
+                            width: 100%;
+                            background-color: #fff;
+                        }
+                        .label { font-size: 13px; color: #666; font-weight: bold; text-transform: uppercase; }
+                        .value { font-size: 18px; color: #000; font-weight: bold; display: block; margin-bottom: 5px; }
+                        
+                        table.table-lr { width: 100%; border-collapse: collapse; margin-top: 10px; }
+                        table.table-lr th { background-color: #f2f2f2; border: 2px solid #1a237e; padding: 10px; font-weight: bold; }
+                        table.table-lr td { border: 2px solid #1a237e; padding: 10px; }
+                        
+                        .static-content { font-size: 14px; color: #444; font-style: italic; line-height: 1.4; }
+                        
+                        /* Terms and Conditions Styling */
+                        .terms-box {
+                            font-size: 18px !important; /* Increased font size */
+                            color: #000 !important;
+                            font-style: normal !important;
+                            line-height: 1.6;
+                        }
+                    </style>
+
+                    <div class="page">
+                    <br/>
+                        <div class="row align-items-center mb-3" style="border-bottom: 2px solid #eee; padding-bottom: 10px;">
+                            <div class="col-2">
+                                <img t-if="res_company.logo" t-att-src="image_data_uri(res_company.logo)" style="max-height: 80px; max-width: 150px;" alt="Logo"/>
+                            </div>
+                            <div class="col-5">
+                                <h2 t-field="res_company.name" style="font-weight: 900; color: #1a237e; margin:0;"/>
+                                <div t-field="res_company.partner_id" t-options='{"widget": "contact", "fields": ["address", "phone", "email"], "no_marker": True}' style="font-size: 14px;"/>
+                            </div>
+                            <div class="col-5 text-end">
+                                <div class="lr-title">LORRY RECEIPT</div>
+                                <div style="font-size: 18px; margin-top: 5px;">
+                                    <strong>LR NO:</strong> <span t-field="o.name"/><br/>
+                                    <strong>DATE:</strong> <span t-field="o.date_formatted"/>
+                                </div>
+                            </div>
+                        </div>
+                        <br/>
+                        <div class="border-box mb-3" style="border-style: dashed; background-color: #f9f9ff;">
+                            <h4 style="color: #1a237e; margin-top:0;">Official Logistics Dispatch Record</h4>
+                            <p class="static-content terms-box">
+                                Welcome to <strong><t t-esc="res_company.name"/></strong>. We are pleased to acknowledge the receipt of goods for transport from <strong><t t-esc="o.consignor_id.name"/></strong>. 
+                                Our team is committed to ensuring that your shipment is handled with the highest level of care and professional integrity.
+                            </p>
+                        </div>
+                        <br/>
+                        <div class="section-title">I. Consignment Route &amp; Destination</div>
+                        <div class="border-box">
+                            <div class="row">
+                                <div class="col-6 border-end">
+                                    <span class="label">Dispatch Point (Consignor):</span>
+                                    <span class="value" t-field="o.consignor_id.name"/>
+                                    <span class="value" t-field="o.from_city_id"/>
+                                </div>
+                                <div class="col-6" style="padding-left: 20px;">
+                                    <span class="label">Delivery Point (Consignee):</span>
+                                    <span class="value" t-field="o.consignee_id.name"/>
+                                    <span class="value" t-field="o.to_city_id"/>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="section-title">II. Vehicle &amp; Transport Assignment</div>
+                        <div class="border-box">
+                            <div class="row">
+                                <div class="col-4"><span class="label">Vehicle Number</span><br/><span class="value" t-field="o.vehicle_number"/></div>
+                                <div class="col-4"><span class="label">Driver Name</span><br/><span class="value" t-field="o.driver_id"/></div>
+                                <div class="col-4"><span class="label">Item Details</span><br/><span class="value" t-field="o.product_id"/></div>
+                            </div>
+                            <div class="row mt-3">
+                                <div class="col-4"><span class="label">Weight</span><br/><span class="value"><span t-field="o.loading_weight"/> <span t-field="o.wt_type"/></span></div>
+                                <div class="col-4"><span class="label">Total Packages</span><br/><span class="value" t-field="o.packages"/></div>
+                                <div class="col-4"><span class="label">GST Paid By</span><br/><span class="value" t-field="o.gst_by"/></div>
+                            </div>
+                        </div>
+
+                        <div class="section-title">III. Compliance Documentation</div>
+                        <div class="border-box">
+                            <div class="row text-center">
+                                <div class="col-3 border-end"><span class="label">TP NO</span><br/><span class="value"><t t-if="o.tp_no" t-esc="o.tp_no"/><t t-else="">N/A</t></span></div>
+                                <div class="col-3 border-end"><span class="label">INV NO</span><br/><span class="value"><t t-if="o.inv_no" t-esc="o.inv_no"/><t t-else="">N/A</t></span></div>
+                                <div class="col-3 border-end"><span class="label">BOE NO</span><br/><span class="value"><t t-if="o.boe_no" t-esc="o.boe_no"/><t t-else="">N/A</t></span></div>
+                                <div class="col-3"><span class="label">E-WAY BILL</span><br/><span class="value"><t t-if="o.ewyb_no" t-esc="o.ewyb_no"/><t t-else="">N/A</t></span></div>
+                            </div>
+                        </div>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <br/><br/>
+                        <div class="section-title">IV. Financial Ledger Summary</div>
+                        <div class="border-box">
+                            <table class="table-lr">
+                                <thead>
+                                    <tr>
+                                        <th>Expense Description</th>
+                                        <th class="text-center">Reference</th>
+                                        <th class="text-end">Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="o.pump_line_ids" t-as="p">
+                                        <tr>
+                                            <td>Fuel Disbursement</td>
+                                            <td class="text-center"><span t-field="p.pump_name"/></td>
+                                            <td class="text-end"><span t-field="p.pump_total"/></td>
+                                        </tr>
+                                    </t>
+                                    <t t-foreach="o.trip_exp_line_ids" t-as="t">
+                                        <tr>
+                                            <td>Trip Expense</td>
+                                            <td class="text-center"><span t-field="t.trip_exp_remarks"/></td>
+                                            <td class="text-end"><span t-field="t.trip_exp_amount"/></td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+
+                            <div class="row justify-content-end mt-3">
+                                <div class="col-5">
+                                    <div style="background-color: #f1f3f9; padding: 15px; border: 2px solid #1a237e;">
+                                        <div class="row"><div class="col-7 label">Revenue:</div><div class="col-5 text-end value"><span t-field="o.total_revenue"/></div></div>
+                                        <div class="row text-danger"><div class="col-7 label">Total Costs:</div><div class="col-5 text-end value">- <span t-field="o.total_cost"/></div></div>
+                                        <div class="row border-top pt-2" style="font-size: 22px; color: #1a237e;">
+                                            <div class="col-7"><strong>NET PROFIT:</strong></div>
+                                            <div class="col-5 text-end"><strong><span t-field="o.total_profit"/></strong></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="section-title">V. Contractual Terms &amp; Conditions</div>
+                        <div class="border-box terms-box">
+                            1. <strong>Risk:</strong> Goods are transported strictly at Owner's risk unless insurance is provided.<br/>
+                            2. <strong>Damage:</strong> The transporter is not responsible for breakage or leakage during transit.<br/>
+                            3. <strong>Delivery:</strong> Goods will be delivered only upon presentation of the original copy of this LR.<br/>
+                            4. <strong>Jurisdiction:</strong> All legal disputes are subject to the jurisdiction of the <span t-field="res_company.city"/> courts only.
+                        </div>
+
+                        <div class="mt-4 text-center static-content">
+                            This is a system-generated document. No physical signature is required.
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>
